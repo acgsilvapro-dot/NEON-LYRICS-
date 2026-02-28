@@ -143,6 +143,27 @@
 
     .translation {
       color: #c8ffd0;
+      margin-bottom: 2rem;
+    }
+
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      max-width: 100%;
+      background: #000;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.2);
+      margin: 2rem auto;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
     }
 
     .btn-back {
@@ -187,6 +208,10 @@
     <h2 id="title"></h2>
     <div class="lyrics-block original" id="orig"></div>
     <div class="lyrics-block translation" id="trans"></div>
+    
+    <!-- Vídeo do YouTube aqui -->
+    <div class="video-container" id="videoPlayer"></div>
+
     <button class="btn-back" onclick="backToList()">← Voltar</button>
   </div>
 
@@ -197,6 +222,7 @@
     {
       titulo: "Always",
       artista: "Bon Jovi",
+      videoId: "9BMwcO6_hyA",  // Adicionado o ID do vídeo
       original: `Always
 
 Bon Jovi
@@ -329,6 +355,7 @@ E eu te amarei, sempre`
     {
       titulo: "Bella Ciao",
       artista: "Banda Bassotti",
+      videoId: "NJD7KIv78T4",
       original: `Bella Ciao
 
 Banda Bassotti
@@ -405,6 +432,7 @@ Daquele que morreu pela liberdade`
     {
       titulo: "Despacito",
       artista: "Luis Fonsi ft. Daddy Yankee",
+      videoId: "kJQP7kiw5Fk",
       original: `Despacito  - Canção de Luis Fonsi ‧ 2017
 ¡Ay!
 Fonsi, DY
@@ -592,6 +620,7 @@ Devagarinho`
     {
       titulo: "Hit Em Up Style (Oops!)",
       artista: "Cantrell Bleu",
+      videoId: "LMOKlXfXn50",
       original: `Hit Em Up Style (Oops!)
 
 Cantrell Bleu
@@ -685,6 +714,7 @@ Porque a vingança é apenas melhor do que o dinheiro que você vai ver`
     {
       titulo: "Confidence",
       artista: "Kim (FR)",
+      videoId: "-mDBY8uOgUI",
       original: `Confidence
 
 Kim (FR)
@@ -832,6 +862,7 @@ disse ele`
   const titleEl = document.getElementById('title');
   const origEl = document.getElementById('orig');
   const transEl = document.getElementById('trans');
+  const videoEl = document.getElementById('videoPlayer');
 
   musicas.forEach((musica, i) => {
     const card = document.createElement('div');
@@ -850,6 +881,11 @@ disse ele`
     origEl.textContent = m.original;
     transEl.textContent = m.traducao;
 
+    // Carrega o vídeo do YouTube
+    videoEl.innerHTML = m.videoId 
+      ? `<iframe src="https://www.youtube.com/embed/${m.videoId}?rel=0&modestbranding=1" title="${m.titulo} - ${m.artista}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+      : '<p style="text-align:center; color:var(--text-dim);">Vídeo não disponível</p>';
+
     grid.style.display = 'none';
     screen.style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -858,6 +894,7 @@ disse ele`
   function backToList() {
     screen.style.display = 'none';
     grid.style.display = 'grid';
+    videoEl.innerHTML = ''; // Limpa o iframe ao voltar
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
